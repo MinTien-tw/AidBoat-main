@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>選擇登入角色</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #fff6f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .role-container {
+            text-align: center;
+        }
+        .role-container h1 {
+            margin-bottom: 30px;
+        }
+        .role-btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #ff8fa3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+        .role-btn:hover {
+            background-color: #ff5d7a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="role-container">
+    <h1>請選擇您的登入身分</h1>
+        <a  class="role-btn" th:href="@{/user/login}">
+        	一般使用者登入
+        </a>
+        <a  class="role-btn" th:href="@{/admin/login}">
+        	慈善團體登入
+        </a>
+</div>
+
+</body>
+</html>

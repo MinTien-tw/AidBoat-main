@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>分發管理</title>
+</head>
+
+<body>
+	<h1>分發管理</h1>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>捐贈人</th>
+				<th>捐贈物品</th>
+				<th>數量</th>
+				<th>圖片</th>
+				<th>分發狀態</th>
+				<th>意外狀況</th>
+				<th>感謝話</th>
+				<th>回饋圖片</th>
+				<th>更新按鈕</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="donation : ${distribution_list}">
+				<td th:text="${donation.donations.user.account}"></td>
+				<td th:text="${donation.demandItem}"></td>
+				<td th:text="${donation.quantity}"></td>
+				<td>
+					<img th:if="${donation.photo}" th:src="@{/donationsItems/{id}(id=${donation.id})}" alt="捐贈圖片"
+						class="card-img-top" />
+				</td>
+				<form th:action="@{/test/admin/updateDistribution}" method="post" enctype="multipart/form-data">
+					<td>
+						<input type="hidden" name="donationItemId" th:value="${donation.id}" />
+						<select id="distributionStatus" name="status" required class="form-control"
+							onchange="this.form.submit()">
+							<option value="待分發" th:selected="${donation.distributionStatus == '待分發'}">待分發</option>
+							<option value="分發中" th:selected="${donation.distributionStatus == '分發中'}">分發中</option>
+							<option value="分發完畢" th:selected="${donation.distributionStatus == '分發完畢'}">分發完畢</option>
+							<option value="發生意外" th:selected="${donation.distributionStatus == '發生意外'}">發生意外</option>
+						</select>
+					</td>
+					<td>
+						<input th:if="${donation.distributionStatus == '發生意外'}" type="text" name="accident"
+							th:value="${donation.distributionAccident}" placeholder="描述意外狀況">
+					</td>
+					<td>
+						<input th:if="${donation.distributionStatus == '分發完畢'}" type="text" name="feedback"
+							th:value="${donation.feedback}" placeholder="感謝的話">
+					</td>
+					<td>
+						<input th:if="${donation.distributionStatus == '分發完畢'}" type="file" id="feedbackPhoto"
+							name="feedbackPhoto" accept="image/*"><br>
+						<label th:if="${donation.distributionStatus == '分發完畢'}" for="feedbackPhoto">
+							<img class="preview" style="max-width:200px;">
+						</label>
+					</td>
+					<td>
+						<button type="submit" class="btn btn-primary">更新</button>
+					</td>
+				</form>
+			</tr>
+		</tbody>
+	</table>
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			const fileInputs = document.querySelectorAll('input[name="feedbackPhoto"]');
+
+			fileInputs.forEach(function (input) {
+				input.addEventListener('change', function (e) {
+					const file = e.target.files[0];
+					if (file) {
+						const preview = e.target.closest('td').querySelector('img.preview');
+						if (preview) {
+							preview.src = URL.createObjectURL(file);
+						}
+					}
+				});
+			});
+		});
+	</script>
+</body>
+
+</html>

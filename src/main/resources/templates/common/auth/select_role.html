@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>選擇您的註冊身份 - AidLink</title>
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+body {
+	background-color: #f8f9fa;
+}
+
+.container {
+	max-width: 800px;
+	margin-top: 50px;
+	background-color: #ffffff;
+	padding: 40px;
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.role-option {
+	border: 1px solid #dee2e6;
+	border-radius: 8px;
+	padding: 20px;
+	margin-bottom: 20px;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	text-align: center;
+}
+
+.role-option:hover {
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+	transform: translateY(-3px);
+}
+
+.role-option h3 {
+	color: #007bff;
+	margin-bottom: 15px;
+}
+
+.role-option p {
+	color: #6c757d;
+	font-size: 0.95em;
+}
+
+.role-button {
+	margin-top: 20px;
+	width: 80%;
+	/* 讓按鈕寬一點 */
+}
+</style>
+</head>
+
+<body>
+	<div class="container">
+		<a href="/" class="back-to-home-button"> 回首頁 <i
+			class="fas fa-arrow-right"></i>
+		</a>
+		<h2 class="text-center mb-4">加入 AidLink 平台</h2>
+
+		<p class="text-center mb-5 text-muted">請選擇最符合您的身份，以便我們提供更專屬的服務。</p>
+
+		<div class="row">
+			<div class="col-md-6">
+				<div class="role-option">
+					<h3>
+						<i class="bi bi-person-fill"></i> 一般民眾
+					</h3>
+					<p>支援慈善事業，輕鬆捐贈物資或善款。</p>
+					<p>瀏覽募資需求，參與志工活動。</p>
+					<a th:href="@{/register/user}"
+						class="btn btn-outline-primary role-button">我是個人使用者</a>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="role-option">
+					<h3>
+						<i class="bi bi-building"></i> 慈善團體
+					</h3>
+					<p>發布募資需求，獲得物資與資金支持。</p>
+					<p>管理您的募資專案與捐贈者。</p>
+					<a th:href="@{/register/charity}"
+						class="btn btn-outline-success role-button">我是組織/發起者</a>
+				</div>
+			</div>
+		</div>
+		<div th:if="${errorMsg}" th:text="${errorMsg}"></div>
+		<div th:if="${registerOK}" th:text="${registerOK}"></div>
+		<div class="text-center mt-4">
+			<p>
+				已經有帳號？ <a th:href="@{/loginSelect}">立即登入</a>
+			</p>
+			<p>
+				<a th:href="@{/terms-of-service}">服務條款</a> | <a
+					th:href="@{/privacy-policy}">隱私政策</a>
+			</p>
+		</div>
+	</div>
+
+	<script src="/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

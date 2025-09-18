@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慈善團體註冊 - AidLink</title>
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<style>
+body {
+	background-color: #f8f9fa;
+}
+
+.container {
+	max-width: 600px;
+	margin-top: 50px;
+	background-color: #ffffff;
+	padding: 40px;
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+</style>
+</head>
+
+<body>
+	<div class="container">
+		<a href="/" class="back-to-home-button"> 回首頁 <i
+			class="fas fa-arrow-right"></i>
+		</a>
+		<h2 class="text-center mb-4">慈善團體註冊</h2>
+		<p class="text-center mb-4 text-muted">提交後您的帳號將進入審核流程，請耐心等候通知。</p>
+		<form th:action="@{/auth/register/charity}" method="post">
+
+			<div class="mb-3">
+				<label for="account" class="form-label">帳號:</label> <input
+					type="text" class="form-control" id="account" name="account"
+					placeholder="請輸入帳號" required />
+			</div>
+
+			<div class="mb-3">
+				<label for="password" class="form-label">密碼:</label> <input
+					type="password" class="form-control" id="password" name="pwd"
+					placeholder="請輸入密碼" required />
+			</div>
+
+			<div class="mb-3">
+				<label for="email" class="form-label">聯絡電子郵件:</label> <input
+					type="email" class="form-control" id="email" name="email"
+					placeholder="請輸入組織聯絡電子郵件" required />
+			</div>
+
+			<hr class="my-4">
+			<h5 class="mb-3">組織資訊</h5>
+
+			<div class="mb-3">
+				<label for="fullname" class="form-label">組織名稱:</label> <input
+					type="text" class="form-control" id="fullname" name="fullname"
+					placeholder="請輸入組織完整名稱" required />
+			</div>
+
+			<div class="mb-3">
+				<label for="userNo" class="form-label">統一編號:</label> <input
+					type="text" class="form-control" id="userNo" name="userNo"
+					placeholder="請輸入統一編號" required />
+			</div>
+
+			<div class="mb-3">
+				<label for="phone" class="form-label">聯絡電話:</label> <input
+					type="tel" class="form-control" id="phone" name="phone"
+					placeholder="請輸入組織聯絡電話" required />
+			</div>
+
+			<div class="mb-3">
+				<label for="address" class="form-label">組織地址:</label> <input
+					type="text" class="form-control" id="address" name="address"
+					placeholder="請輸入組織完整地址" required />
+			</div>
+
+			<div class="mb-3 form-check">
+				<input type="checkbox" class="form-check-input" id="termsAgree"
+					required> <label class="form-check-label" for="termsAgree">我已閱讀並同意
+					<a th:href="@{/terms-of-service}" target="_blank">服務條款</a> 和 <a
+					th:href="@{/privacy-policy}" target="_blank">隱私政策</a>
+				</label>
+			</div>
+
+			<button type="submit" class="btn btn-success w-100">提交註冊申請</button>
+		</form>
+		<div class="text-center mt-3">
+			<a th:href="@{/register/select_role}">返回選擇身份</a> | <a
+				th:href="@{/admin/login}">已有帳號？登入</a>
+		</div>
+	</div>
+	<script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

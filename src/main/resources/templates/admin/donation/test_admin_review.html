@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>審核畫面</title>
+</head>
+
+<body>
+	<h1>審核</h1>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>捐贈人</th>
+				<th>捐贈物品</th>
+				<th>數量</th>
+				<th>圖片</th>
+				<th>審核意見</th>
+				<th>審核狀態</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="donation : ${waiting_review}">
+				<td th:text="${donation.donations.user.account}"></td>
+				<td th:text="${donation.demandItem}"></td>
+				<td th:text="${donation.quantity}"></td>
+				<td>
+					<img th:if="${donation.photo}" th:src="@{/donationsItems/{id}(id=${donation.id})}" alt="捐贈圖片"
+						class="card-img-top" />
+				</td>
+				<form th:action="@{/admin/donation/review}" method="post">
+					<td>
+						<input type="text" name="opinion" placeholder="請輸入審核意見" />
+					</td>
+					<td>
+						<input type="hidden" name="donationItemId" th:value="${donation.id}" />
+						<button type="submit" name="reviewStatus" value="1">通過</button>
+						<button type="submit" name="reviewStatus" value="2">不通過</button>
+					</td>
+				</form>
+			</tr>
+		</tbody>
+	</table>
+	<script>
+
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AidLink - 愛心方舟</title>
+    <script>
+      window.__recaptchaReady = false;
+      window.__recaptchaQueue = [];
+      window.__recaptchaOnload = function () {
+        window.__recaptchaReady = true;
+        (window.__recaptchaQueue || []).forEach((fn) => {
+          try {
+            fn();
+          } catch (e) {}
+        });
+        window.__recaptchaQueue = [];
+      };
+    </script>
+    <script
+      src="https://www.google.com/recaptcha/api.js?hl=zh-TW&render=explicit&onload=__recaptchaOnload"
+      async
+      defer
+    ></script>
+
+    <!-- Google Maps script 會由 main.js 動態插入 -->
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

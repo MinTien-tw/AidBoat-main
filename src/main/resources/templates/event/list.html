@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>公益活動清單</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .card-img-top {
+            max-height: 200px;
+            object-fit: cover;
+        }
+
+        .btn-primary:hover {
+            background-color: #004080;
+            border-color: #003366;
+        }
+
+        .truncate-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+
+	<!-- 共用版面引入 -->
+	<div th:replace="~{common/layout/admin_layout}"></div>
+	<main style="margin-left: 17%; width: 83%">
+		<div class="container mt-4">
+			<h2 class="mb-4">公益活動清單</h2>
+        <!-- 搜尋表單 -->
+        <form th:action="@{/event/list}" method="get" class="mb-3 d-flex">
+            <input type="text" name="keyword" class="form-control me-2"
+                   placeholder="輸入關鍵字搜尋活動" th:value="${keyword}"
+                   oninput="this.form.submit()">
+            <button type="submit" class="btn btn-info" style="white-space: nowrap;">
+                <i class="fas fa-search" style="margin-right: 6px;"></i> 搜尋
+            </button>
+        </form>
+
+        <!-- 新增活動按鈕（限慈善團體） -->
+        <div class="mb-3" th:if="${session.loginUserRole == 'CHARITY'}">
+            <a class="btn btn-primary" th:href="@{/event/add}">新增活動</a>
+        </div>
+
+        <!-- 活動卡片列表 -->
+        <div class="row justify-content-center row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+            <!-- 如果沒有活動 -->
+            <div th:if="${#lists.isEmpty(events)}" class="text-center text-muted">
+                目前沒有活動
+            </div>
+
+            <!-- 活動卡片 -->
+            <div class="col" th:each="event : ${events}">
+                <div class="card h-100 shadow-sm">
+
+                    <!-- 活動圖片 -->
+                    <img th:src="@{'/event/image/' + ${event.eventId}}" alt="活動圖片"
+                         class="card-img-top" onerror="this.src='/images/no-image.jpg';" />
+
+                    <div class="card-body">
+                        <!-- 活動標題 -->
+                        <h5 class="card-title" th:text="${event.eventTitle}">活動標題</h5>
+
+                        <!-- 地點 -->
+                        <p class="mb-1">
+                            <strong>地點：</strong>
+                            <span th:text="${event.eventLocation}">地點</span>
+                        </p>
+
+                        <!-- 活動開始時間 -->
+                        <p class="mb-1">
+                            <strong>開始：</strong>
+                            <span th:text="${event.eventDate != null ? #temporals.format(event.eventDate, 'yyyy-MM-dd HH:mm') : '無'}"></span>
+                        </p>
+
+                        <!-- 活動結束時間 -->
+                        <p class="mb-1">
+                            <strong>結束：</strong>
+                            <span th:text="${event.eventEndDate != null ? #temporals.format(event.eventEndDate, 'yyyy-MM-dd HH:mm') : '無'}"></span>
+                        </p>
+
+                        <!-- 活動描述 -->
+                        <p class="card-text mt-2">
+                            <strong>活動說明：</strong>
+                            <span class="truncate-text" th:text="${event.eventDescription}"></span>
+                        </p>
+                    </div>
+
+                    <!-- 慈善團體可見：修改 / 刪除按鈕 -->
+                    <div class="card-footer bg-transparent border-0"
+                         th:if="${session.loginUserRole == 'CHARITY'}">
+                        <a th:href="@{'/event/edit?eventId=' + ${event.eventId}}"
+                           class="btn btn-sm btn-warning">修改</a>
+                        <form th:action="@{/event/delete}" method="post" class="d-inline">
+                            <input type="hidden" name="eventId" th:value="${event.eventId}" />
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('確定要刪除這個活動嗎？');">刪除</button>
+                        </form>
+                    </div>
+
+                    <!-- 所有人可見：立即參加 / 取消參加 -->
+                    <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-end">
+                        <!-- 左邊 報名人數 + 立即參加 -->
+                        <div class="d-flex flex-column align-items-start">
+                            <p class="mb-1">
+                                <strong>報名人數：</strong>
+                                <span th:text="${event.participantCount}">0</span>
+                            </p>
+                            <a th:href="@{/event/detail/{id}(id=${event.eventId})}"
+                               th:if="${session.loginUserRole == 'USER'}"
+                               class="btn btn-sm btn-success">立即參加</a>
+                        </div>
+
+                        <!-- 右邊 取消參加 -->
+                        <form th:if="${session.loginUserId != null and session.loginUserType == 'USER'}"
+      th:action="@{/event/cancel}" method="post" class="m-0 p-0" onsubmit="return confirm('確定要取消參加這個活動嗎？');">
+    <input type="hidden" name="eventId" th:value="${event.eventId}" />
+    <button type="submit" class="btn btn-sm btn-danger">取消參加</button>
+</form>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 分頁 -->
+        <nav aria-label="Page navigation example" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/event/list(page=${currentPage - 1})}"
+                       tabindex="-1">上一頁</a>
+                </li>
+
+                <li class="page-item"
+                    th:each="i : ${#numbers.sequence(1, totalPages)}"
+                    th:classappend="${i == currentPage} ? 'active'">
+                    <a class="page-link" th:href="@{/event/list(page=${i})}"
+                       th:text="${i}">1</a>
+                </li>
+
+                <li class="page-item"
+                    th:classappend="${currentPage == totalPages} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/event/list(page=${currentPage + 1})}">下一頁</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</main>
+
+
+</body>
+</html>

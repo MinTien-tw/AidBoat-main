@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>活動詳情</title>
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+.btn-success:hover {
+	background-color: #004080;
+	border-color: #003366;
+}
+
+img {
+	max-width: 100%;
+	max-height: 300px;
+	object-fit: cover;
+}
+</style>
+</head>
+<body>
+	<div th:replace="~{layout/user_layout}"></div>
+
+	<main style="margin-left: 17%; width: 83%">
+		<div class="container mt-4">
+			<div class="row g-4">
+
+				<!-- ===== 左側卡片：主辦單位資訊 ===== -->
+				<div class="col-md-4">
+					<div class="card shadow-lg border-0 rounded-3">
+						<div class="card-body p-4">
+							<h4 class="text-primary fw-bold mb-3 text-center">
+								<i class="fa-solid fa-building me-2"></i>主辦單位資訊
+							</h4>
+							<hr>
+
+							<p>
+								<strong>主辦單位：</strong> <span th:if="${usersDetail != null}"
+									th:text="${usersDetail.users.fullName}"></span> <span
+									th:unless="${usersDetail != null}">未提供</span>
+							</p>
+
+							<p>
+								<strong>聯絡信箱：</strong> <span th:if="${usersDetail != null}"
+									th:text="${usersDetail.user_email}"></span> <span
+									th:unless="${usersDetail != null}">未提供</span>
+							</p>
+
+							<p>
+								<strong>聯絡電話：</strong> <span th:if="${usersDetail != null}"
+									th:text="${usersDetail.user_phone}"></span> <span
+									th:unless="${usersDetail != null}">未提供</span>
+							</p>
+
+							<p>
+								<strong>地址：</strong> <span th:if="${usersDetail != null}"
+									th:text="${usersDetail.user_address}"></span> <span
+									th:unless="${usersDetail != null}">未提供</span>
+							</p>
+						</div>
+					</div>
+				</div>
+
+
+				<!-- ===== 右側卡片：活動詳細資訊 ===== -->
+				<div class="col-md-8">
+					<div class="card shadow-lg border-0 rounded-3">
+						<div class="card-body p-4">
+
+							<!-- 活動圖片 -->
+							<div class="mb-4 text-center">
+								<img th:if="${base64Image != null}"
+									th:src="'data:image/jpeg;base64,' + ${base64Image}" alt="活動圖片"
+									class="img-fluid rounded shadow-sm"
+									style="max-height: 350px; object-fit: cover;" />
+								<p th:if="${base64Image == null}" class="text-muted">尚未上傳圖片</p>
+							</div>
+
+							<!-- 活動標題 -->
+							<h2 class="text-primary fw-bold mb-3 text-center">
+								<i class="fa-solid fa-bullhorn me-2"></i> <span
+									th:text="${event.eventTitle}"></span>
+							</h2>
+
+							<!-- 成功或錯誤訊息 -->
+							<div th:if="${success}" class="alert alert-success text-center"
+								th:text="${success}"></div>
+							<div th:if="${error}" class="alert alert-danger text-center"
+								th:text="${error}"></div>
+
+							<hr>
+
+							<!-- 活動詳細資訊 -->
+							<div class="mb-3">
+								<h5>
+									<i class="fa-solid fa-align-left me-2"></i>活動說明
+								</h5>
+								<p class="text-muted" th:text="${event.eventDescription}"></p>
+							</div>
+
+							<div class="mb-3">
+								<h5>
+									<i class="fa-solid fa-location-dot me-2"></i>地點
+								</h5>
+								<p class="text-muted" th:text="${event.eventLocation}"></p>
+							</div>
+
+							<div class="row">
+								<div class="col-md-6 mb-3">
+									<h5>
+										<i class="fa-regular fa-calendar-days me-2"></i>開始時間
+									</h5>
+									<p class="text-muted"
+										th:text="${event.eventDate != null ? #temporals.format(event.eventDate, 'yyyy-MM-dd HH:mm') : '無'}"></p>
+								</div>
+								<div class="col-md-6 mb-3">
+									<h5>
+										<i class="fa-solid fa-clock me-2"></i>結束時間
+									</h5>
+									<p class="text-muted"
+										th:text="${event.eventEndDate != null ? #temporals.format(event.eventEndDate, 'yyyy-MM-dd HH:mm') : '無'}"></p>
+								</div>
+							</div>
+
+							<div class="mb-3">
+								<h5>
+									<i class="fa-solid fa-users me-2"></i>目前已報名人數
+								</h5>
+								<p class="text-muted" th:text="${participantCount} + ' 人'">0
+									人</p>
+							</div>
+
+							<hr>
+
+							<!-- 報名按鈕 -->
+							<form th:action="@{/event/join}" method="post" class="d-inline">
+								<input type="hidden" name="eventId" th:value="${event.eventId}" />
+								<button type="submit" class="btn btn-success btn-lg shadow-sm">
+									<i class="fa-solid fa-check me-2"></i>確認報名
+								</button>
+							</form>
+							<a th:href="@{/event/list}"
+								class="btn btn-secondary btn-lg ms-2 shadow-sm"> <i
+								class="fa-solid fa-arrow-left me-2"></i>返回列表
+							</a>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</main>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>修改活動</title>
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+<style>
+/* 主內容區域，避免側邊欄遮擋 */
+main.main-content {
+	margin-left: 250px;
+	width: calc(100% - 250px);
+	padding: 40px 60px;
+	background-color: #f0f2f5;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	box-sizing: border-box;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	color: #333;
+}
+
+/* 卡片樣式 */
+.card {
+	background-color: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	padding: 30px;
+	max-width: 900px;
+	width: auto;
+	margin: 40px 0;
+}
+
+label.form-label {
+	font-weight: 600;
+	color: #34495e;
+}
+
+input.form-control, textarea.form-control {
+	border-radius: 5px;
+	border: 1px solid #ced4da;
+	transition: border-color 0.3s ease;
+}
+
+input.form-control:focus, textarea.form-control:focus {
+	border-color: #3498db;
+	box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+button.btn-primary {
+	background-color: #3498db;
+	border-color: #3498db;
+	font-weight: 600;
+	padding: 10px 24px;
+	border-radius: 6px;
+	transition: background-color 0.3s ease;
+}
+
+button.btn-primary:hover {
+	background-color: #2980b9;
+	border-color: #2980b9;
+}
+
+#imagePreview {
+	max-width: 300px;
+	display: none;
+	border: 1px solid #ccc;
+	padding: 5px;
+	border-radius: 6px;
+	margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+	<!-- 載入側邊欄版面 -->
+	<div th:replace="~{layout/admin_layout}"></div>
+
+	<main class="main-content">
+		<div class="card">
+			<h1 class="mb-4">修改活動</h1>
+			<form th:action="@{/event/update}" method="post"
+				enctype="multipart/form-data" th:object="${event}">
+				<!-- 隱藏的活動 ID -->
+				<input type="hidden" th:field="*{eventId}" />
+
+				<div class="mb-3">
+					<label for="eventTitle" class="form-label">標題</label> <input
+						type="text" th:field="*{eventTitle}" class="form-control"
+						id="eventTitle" placeholder="輸入活動標題" required />
+				</div>
+
+				<div class="mb-3">
+					<label for="eventLocation" class="form-label">地點</label> <input
+						type="text" th:field="*{eventLocation}" class="form-control"
+						id="eventLocation" placeholder="輸入活動地點" required />
+				</div>
+
+				<div class="row mb-3">
+					<div class="col">
+						<label for="eventDate" class="form-label">開始時間</label> <input
+							type="datetime-local" th:field="*{eventDate}"
+							class="form-control" id="eventDate" required />
+					</div>
+					<div class="col">
+						<label for="eventEndDate" class="form-label">結束時間</label> <input
+							type="datetime-local" th:field="*{eventEndDate}"
+							class="form-control" id="eventEndDate" required />
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<label for="eventDescription" class="form-label">說明</label>
+					<textarea th:field="*{eventDescription}" class="form-control"
+						id="eventDescription" rows="4" placeholder="輸入活動說明"></textarea>
+				</div>
+
+				<div class="mb-3">
+					<label for="imageFile" class="form-label">圖片上傳（可選）</label> <input
+						type="file" name="imageFile" class="form-control" id="imageFile"
+						accept="image/*" onchange="previewImage(event)"/>
+				</div>
+
+				<!-- 圖片預覽 -->
+				<div class="mb-3">
+					<label class="form-label">圖片預覽</label><br /> <img
+						id="imagePreview" th:if="${event.image != null}"
+						th:src="@{/event/image/{eventId}(eventId=${event.eventId})}"
+						alt="活動圖片"
+						style="display: block; max-width: 300px; border: 1px solid #ccc; padding: 5px; border-radius: 6px;" />
+				</div>
+
+
+				<button type="submit" class="btn btn-primary mt-3">儲存變更</button>
+				<a th:href="@{/event/list}" class="btn btn-secondary mt-3 ms-2">取消</a>
+			</form>
+		</div>
+	</main>
+
+	<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+	<script>
+    function previewImage(event) {
+      const input = event.target;
+      const preview = document.getElementById("imagePreview");
+
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(input.files[0]);
+      } else {
+        preview.src = "";
+        preview.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

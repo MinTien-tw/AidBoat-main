@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>用戶詳細資訊</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+.user-detail-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.user-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.user-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.user-name {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.user-role {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+.user-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.user-section {
+    background: #f8f9fc;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111418;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title i {
+    color: #1978e5;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 500;
+    color: #495057;
+    font-size: 14px;
+}
+
+.info-value {
+    color: #111418;
+    font-size: 14px;
+    text-align: right;
+    max-width: 200px;
+    word-wrap: break-word;
+}
+
+.info-value.email {
+    color: #1978e5;
+    font-weight: 500;
+}
+
+.info-value.status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.info-value.status.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.info-value.status.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #1978e5;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1565c0;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+@media (max-width: 768px) {
+    .user-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+</head>
+<body>
+	<div th:fragment="content">
+    <div class="user-detail-container">
+        <!-- 用戶頭部 -->
+        <div class="user-header">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-name" th:text="${user.usersDetail != null ? user.usersDetail.user_fullname : '未設定姓名'}">用戶姓名</div>
+            <div class="user-role" th:text="${user.user_role}">用戶角色</div>
+        </div>
+
+        <!-- 用戶內容 -->
+        <div class="user-content">
+            <!-- 基本資訊 -->
+            <div class="user-section">
+                <h3 class="section-title">
+                    <i class="fas fa-user-circle"></i>
+                    基本資訊
+                </h3>
+                <div class="info-item">
+                    <span class="info-label">帳號</span>
+                    <span class="info-value" th:text="${user.account}">帳號</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">電子郵件</span>
+                    <span class="info-value email" th:text="${user.usersDetail != null ? user.usersDetail.user_email : '未設定'}">電子郵件</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">電話</span>
+                    <span class="info-value" th:text="${user.usersDetail != null ? user.usersDetail.user_phone : '未設定'}">電話</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">地址</span>
+                    <span class="info-value" th:text="${user.usersDetail != null ? user.usersDetail.user_address : '未設定'}">地址</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">帳戶狀態</span>
+                    <span class="info-value status" th:class="${user.status ? 'status active' : 'status inactive'}" 
+                          th:text="${user.status ? '啟用' : '停用'}">狀態</span>
+                </div>
+            </div>
+
+            <!-- 系統資訊 -->
+            <div class="user-section">
+                <h3 class="section-title">
+                    <i class="fas fa-cogs"></i>
+                    系統資訊
+                </h3>
+                <div class="info-item">
+                    <span class="info-label">註冊時間</span>
+                    <span class="info-value" th:text="${#dates.format(user.user_create_time, 'yyyy-MM-dd HH:mm')}">註冊時間</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">最後登入</span>
+                    <span class="info-value" th:text="${user.user_login_time != null ? #dates.format(user.user_login_time, 'yyyy-MM-dd HH:mm') : '從未登入'}">最後登入</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作按鈕 -->
+        <div class="action-buttons">
+            <a th:href="@{/user/edit/{id}(id=${user.id})}" class="btn btn-primary">
+                <i class="fas fa-edit"></i>
+                編輯資料
+            </a>
+            <a href="/" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i>
+                返回首頁
+            </a>
+        </div>
+    </div>
+	</div>
+</body>
+</html>

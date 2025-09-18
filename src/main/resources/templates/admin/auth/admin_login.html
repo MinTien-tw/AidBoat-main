@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>後台登入</title>
+<style>
+/* 基本樣式重置 */
+body {
+	margin: 0;
+	font-family: Arial, sans-serif;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #f8f9fa, #e9ecef); /* 淺色漸變背景 */
+	color: #495057; /* 深色文字 */
+	overflow: hidden; /* 防止滾動條 */
+}
+
+/* 容器樣式 */
+.login-container {
+	background: rgba(255, 255, 255, 0.95); /* 半透明白色背景 */
+	backdrop-filter: blur(10px); /* 模糊效果 */
+	border-radius: 15px;
+	padding: 40px;
+	box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1); /* 淺色陰影 */
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	width: 100%;
+	max-width: 400px;
+	text-align: center;
+	position: relative; /* 用於定位 Logo 和圖標 */
+}
+
+/* 頂部 Logo 和用戶圖標 */
+.header-icons {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 30px;
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	right: 20px;
+}
+
+.company-logo {
+	font-size: 1.2em;
+	font-weight: bold;
+	color: rgba(0, 0, 0, 0.7);
+}
+
+.user-icon {
+	font-size: 1.5em;
+	color: rgba(0, 0, 0, 0.7);
+}
+
+/* 標題 */
+h2 {
+	font-size: 2.2em;
+	margin-bottom: 30px;
+	color: #495057;
+	font-weight: 300;
+}
+
+/* 表單組 */
+.form-group {
+	margin-bottom: 25px;
+	text-align: left;
+	position: relative; /* 用於輸入框的光暈效果 */
+}
+
+label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 0.9em;
+	color: rgba(0, 0, 0, 0.7);
+}
+
+input[type="text"], input[type="password"] {
+	width: calc(100% - 20px); /* 減去 padding */
+	padding: 12px 10px;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.9);
+	color: #495057;
+	font-size: 1em;
+	outline: none;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+	border-color: #007bff; 
+	box-shadow: 0 0 15px rgba(0, 123, 255, 0.3); 
+}
+
+.password-toggle {
+	position: absolute;
+	right: 10px;
+	top: 50%; 
+	transform: translateY(-50%);
+	cursor: pointer;
+	color: rgba(0, 0, 0, 0.6);
+	font-size: 0.9em;
+}
+
+/* 登入按鈕，後續以vue規範按鈕 */
+button {
+	width: 100%;
+	padding: 15px;
+	background-color: #007bff;
+	color: white;
+	border: none;
+	border-radius: 8px;
+	font-size: 1.1em;
+	font-weight: bold;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+	margin-top: 20px;
+}
+
+button:hover {
+	background-color: #0056b3; /* 懸停時顏色變深 */
+	transform: translateY(-2px); /* 輕微上浮效果 */
+}
+
+/* 錯誤訊息樣式 */
+.error-message {
+	background-color: rgba(220, 53, 69, 0.1);
+	border: 1px solid rgba(220, 53, 69, 0.3);
+	color: #dc3545;
+	padding: 10px;
+	border-radius: 5px;
+	margin-bottom: 20px;
+	font-size: 0.9em;
+	text-align: center;
+}
+
+/* 響應式設計 */
+@media ( max-width : 600px) {
+	.login-container {
+		padding: 30px;
+		margin: 20px;
+	}
+	h2 {
+		font-size: 1.8em;
+	}
+}
+</style>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+	<div class="login-container">
+		<div class="header-icons">
+			<div class="company-logo">愛心方舟</div>
+			<a href="/" class="back-to-home-button" style="color: #007bff; text-decoration: none; font-size: 0.9em;"> 回首頁 <i
+				class="fas fa-arrow-right"></i>
+			</a>
+		</div>
+		<h2>後台管理登入</h2>
+		<div th:if="${errMsg}" class="error-message" th:text="${errMsg}"></div>
+		<form th:action="@{/admin/loginPost}" method="post">
+			<div class="form-group">
+				<label for="account">Account</label> <input type="text" id="account"
+					name="account" placeholder="請輸入帳號" required>
+			</div>
+			<div class="form-group">
+				<label for="password">Password</label> <input type="password"
+					id="password" name="pwd" placeholder="請輸入密碼" required>
+			</div>
+			<button type="submit">Login</button>
+			<div class="mt-4">
+				<p style="color: #6c757d; font-size: 0.9em;">
+					沒有帳號？ <a th:href="@{/register/charity}" style="color: #007bff; text-decoration: none;">註冊為慈善機構</a>
+				</p>
+				<p style="color: #6c757d; font-size: 0.8em;">
+					<a href="#" style="color: #6c757d; text-decoration: none;">服務條款</a> | <a href="#" style="color: #6c757d; text-decoration: none;">隱私政策</a>
+				</p>
+			</div>
+		</form>
+	</div>
+</body>
+</html>

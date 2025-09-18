@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="charity-pattern" patternUnits="userSpaceOnUse" width="200" height="200">
+      <!-- 主要愛心 -->
+      <path d="M100,40 Q100,20 80,20 Q60,20 60,40 Q60,60 100,100 Q140,60 140,40 Q140,20 120,20 Q100,20 100,40" 
+            fill="#ff6b9d" opacity="0.15"/>
+      
+      <!-- 小愛心 -->
+      <path d="M30,80 Q30,70 25,70 Q20,70 20,80 Q20,90 30,100 Q40,90 40,80 Q40,70 35,70 Q30,70 30,80" 
+            fill="#667eea" opacity="0.2"/>
+      <path d="M170,60 Q170,50 165,50 Q160,50 160,60 Q160,70 170,80 Q180,70 180,60 Q180,50 175,50 Q170,50 170,60" 
+            fill="#764ba2" opacity="0.2"/>
+      
+      <!-- 手牽手圖案 -->
+      <path d="M50,120 Q60,115 70,120 Q80,125 90,120" stroke="#ff6b9d" stroke-width="3" fill="none" opacity="0.3"/>
+      <path d="M110,130 Q120,125 130,130 Q140,135 150,130" stroke="#667eea" stroke-width="3" fill="none" opacity="0.3"/>
+      
+      <!-- 圓點裝飾 -->
+      <circle cx="20" cy="40" r="4" fill="#ff6b9d" opacity="0.25"/>
+      <circle cx="180" cy="80" r="4" fill="#667eea" opacity="0.25"/>
+      <circle cx="40" cy="160" r="4" fill="#764ba2" opacity="0.25"/>
+      <circle cx="160" cy="20" r="4" fill="#ff6b9d" opacity="0.25"/>
+      
+      <!-- 波浪線 -->
+      <path d="M10,180 Q30,175 50,180 Q70,185 90,180" stroke="#667eea" stroke-width="2" fill="none" opacity="0.2"/>
+      <path d="M110,190 Q130,185 150,190 Q170,195 190,190" stroke="#ff6b9d" stroke-width="2" fill="none" opacity="0.2"/>
+    </pattern>
+    
+    <!-- 漸層定義 -->
+    <linearGradient id="charity-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:0.05"/>
+      <stop offset="50%" style="stop-color:#764ba2;stop-opacity:0.05"/>
+      <stop offset="100%" style="stop-color:#ff6b9d;stop-opacity:0.05"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="url(#charity-gradient)"/>
+  <rect width="800" height="600" fill="url(#charity-pattern)"/>
+  
+  <!-- 額外裝飾元素 -->
+  <g opacity="0.1">
+    <!-- 大愛心 -->
+    <path d="M700,100 Q700,70 670,70 Q640,70 640,100 Q640,130 700,170 Q760,130 760,100 Q760,70 730,70 Q700,70 700,100" 
+          fill="#ff6b9d"/>
+    
+    <!-- 手牽手 -->
+    <path d="M50,500 Q80,480 110,500 Q140,520 170,500" stroke="#667eea" stroke-width="4" fill="none"/>
+    
+    <!-- 圓圈裝飾 -->
+    <circle cx="750" cy="450" r="20" fill="#764ba2"/>
+    <circle cx="50" cy="150" r="15" fill="#ff6b9d"/>
+    <circle cx="750" cy="250" r="12" fill="#667eea"/>
+  </g>
+</svg> 

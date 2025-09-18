@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>新增物資項目</title>
+<style>
+.success-message {
+    background-color: rgba(40, 167, 69, 0.2);
+    border: 1px solid rgba(40, 167, 69, 0.5);
+    color: #28a745;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.9em;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2);
+}
+
+.error-message {
+    background-color: rgba(220, 53, 69, 0.2);
+    border: 1px solid rgba(220, 53, 69, 0.5);
+    color: #dc3545;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.9em;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2);
+}
+
+.form-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.form-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.form-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111418;
+    margin: 0 0 8px 0;
+}
+
+.form-subtitle {
+    font-size: 14px;
+    color: #637488;
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111418;
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #dce0e5;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f8f9fc;
+    color: #111418;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #1978e5;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(25, 120, 229, 0.1);
+}
+
+.form-input::placeholder {
+    color: #637488;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    justify-content: center;
+}
+
+.btn-success {
+    background-color: #1978e5;
+    color: white;
+    box-shadow: 0 2px 4px rgba(25, 120, 229, 0.2);
+}
+
+.btn-success:hover {
+    background-color: #1565c0;
+    box-shadow: 0 4px 8px rgba(25, 120, 229, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    box-shadow: 0 2px 4px rgba(108, 117, 125, 0.2);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+    transform: translateY(-1px);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.image-preview {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.image-preview img {
+    max-width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.error-text {
+    color: #dc3545;
+    margin-top: 8px;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.error-text i {
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+	<div th:fragment="content">	
+	<!-- 頁面內容 -->
+	<div style=" background-color: #f8f9fc; min-height: 100vh;">
+		<div class="container">
+				<div class="relative flex size-full min-h-screen flex-col bg-[#f8f9fc] group/design-root overflow-x-hidden"
+					style="font-family: Inter, 'Noto Sans', sans-serif; border-radius: 20px">
+					<div class="layout-container flex h-full grow flex-col">
+						<div class="px-40 flex flex-1 justify-center">
+							<div class="layout-content-container flex flex-col w-[512px] max-w-[512px]  max-w-[960px] flex-1">
+							<!-- 頁面標題 -->
+							<div class="header-actions">
+								<div>
+									<h1 class="text-[#111418] tracking-light text-[32px] font-bold leading-tight">
+										建立物品項目
+									</h1>
+									<p class="text-[#637488] text-sm mt-2">新增新的物品項目到系統中</p>
+								</div>
+								<div>
+									<a href="/items/list" class="btn btn-secondary">
+										<i class="fas fa-arrow-left"></i> 返回清單
+									</a>
+								</div>
+							</div>
+
+							<!-- 成功/錯誤訊息 -->
+							<div th:if="${success}" th:text="${success}" class="success-message"></div>
+							<div th:if="${error}" th:text="${error}" class="error-message"></div>
+
+							<!-- 表單容器 -->
+							<div class="form-container">
+								<div class="form-header">
+									<h3 class="form-title">物品資訊</h3>
+									<p class="form-subtitle">請填寫物品的基本資訊</p>
+								</div>
+								
+								<form th:action="@{/items/addPost}" th:object="${item}" method="POST" enctype="multipart/form-data">
+									<div class="form-group">
+										<label class="form-label">類別</label>
+										<select name="category_id" class="form-input">
+											<option value="">-- 請選擇類別 --</option>
+											<option th:each="category : ${categories}"
+												th:value="${category.category_id}"
+												th:text="${category.category_name}">
+											</option>
+										</select>
+										<div th:if="${#lists.isEmpty(categories)}" class="error-text">
+											<i class="fa fa-exclamation-circle"></i> 目前沒有可選擇的類別，請稍後再試或聯絡管理員。
+										</div>
+									</div>
+									
+									<div class="form-group">
+										<label class="form-label">物資名稱</label>
+										<input type="text" name="item_name" class="form-input" placeholder="請輸入物品名稱" />
+									</div>
+									
+									<div class="form-group">
+										<label class="form-label">單位</label>
+										<input type="text" name="item_unit" class="form-input" placeholder="請輸入單位，例如：個、件、包" />
+									</div>
+									
+									<div class="form-group">
+										<label class="form-label">描述</label>
+										<input type="text" name="item_description" class="form-input" placeholder="請輸入物品描述" />
+									</div>
+									
+									<div class="form-group">
+										<label class="form-label">圖片</label>
+										<input type="file" name="suppliePhoto" id="suppliePhotoInput" class="form-input" accept="image/*" />
+									</div>
+									
+									<!-- 圖片預覽 -->
+									<div class="image-preview">
+										<img id="newPhotoPreview" style="display: none;" alt="新圖片預覽">
+									</div>
+									
+									<!-- 表單操作按鈕 -->
+									<div class="form-actions">
+										<a href="/items/list" class="btn btn-secondary">
+											<i class="fas fa-times"></i> 取消
+										</a>
+										<button type="submit" class="btn btn-success">
+											<i class="fas fa-save"></i> 建立物品
+										</button>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	</div>
+	<script>
+		// JavaScript 用於新圖片的即時預覽 (提升使用者體驗)
+		document.getElementById('suppliePhotoInput').addEventListener('change', function (event) {
+			const [file] = event.target.files;
+			if (file) {
+				const preview = document.getElementById('newPhotoPreview');
+				preview.src = URL.createObjectURL(file);
+				preview.style.display = 'block'; // 顯示預覽圖片
+			} else {
+				document.getElementById('newPhotoPreview').style.display = 'none'; // 沒有選擇檔案則隱藏
+			}
+		});
+	</script>
+</body>
+</html>

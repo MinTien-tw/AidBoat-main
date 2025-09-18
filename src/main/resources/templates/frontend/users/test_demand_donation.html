@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>捐贈測試</title>
+</head>
+
+<body>
+	<h1>捐贈測試</h1>
+	<form th:action="@{/test/demandDonationPost}" method="post" enctype="multipart/form-data">
+		<div class="form-group">
+			<label for="donationType">捐贈類別</label>
+			<select id="donationType" name="type" required class="form-control">
+				<option value="1">募資需求</option>
+				<option value="2">自主</option>
+			</select>
+			<br>
+		</div>
+		<div class="form-group">
+			<label for="demandItem">捐贈物品</label>
+			<input type="text" id="demandItem" name="demandItem">
+		</div>
+		<div class="form-group">
+			<label for="quantity">數量</label>
+			<input type="number" id="quantity" name="quantity">
+		</div>
+		<div class="form-group">
+			<input type="file" id="photo" name="photo" accept="image/*"><br>
+			<label for="photo"><img id="preview" style="max-width:200px;"></label>
+		</div>
+		
+		<button type="submit">送出</button>
+	</form>
+	
+	<script>
+		photo.addEventListener('change', e => {
+		    const file = e.target.files[0];
+		    if (file) {
+		        preview.src = URL.createObjectURL(file);
+		    }
+		});
+	</script>
+</body>
+
+</html>

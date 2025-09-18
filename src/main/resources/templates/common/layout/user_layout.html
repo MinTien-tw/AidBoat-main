@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8" />
+<title>愛心方舟</title>
+<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+
+<style>
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #efffa9 !important;
+	display: flex; /* 使用 flexbox 佈局 */
+}
+
+/* 側邊欄 Header 樣式 */
+.header-1 {
+	position: fixed; /* 固定位置 */
+	top: 0;
+	left: 0;
+	width: 17%; /* 佔螢幕寬度的 17% */
+	height: 100%; /* 佔螢幕高度的 100% */
+	z-index: 1000; /* 確保在其他內容之上 */
+	display: flex;
+	flex-direction: column; /* 內容垂直排列 */
+}
+
+.header-1_inner {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	padding-top: 5rem; /* 頂部間距 */
+	overflow-y: auto; /* 允許內容垂直滾動 */
+	box-sizing: border-box; /* 確保 padding 不會增加總寬高 */
+}
+
+/* WebKit 瀏覽器捲軸樣式 */
+.header-1_inner::-webkit-scrollbar {
+	/* 修正選擇器 */
+	width: 8px; /* 捲軸的寬度 */
+}
+
+.header-1_inner::-webkit-scrollbar-track {
+	/* 修正選擇器 */
+	background-color: #f5f5f5; /* 捲軸軌道的背景色 */
+	border-radius: 4px; /* 軌道的圓角 */
+}
+
+.header-1_inner::-webkit-scrollbar-thumb {
+	/* 修正選擇器 */
+	background-color: #bbb; /* 捲軸拖曳條的顏色 */
+	border-radius: 4px; /* 拖曳條的圓角 */
+}
+
+.header-1_inner::-webkit-scrollbar-thumb:hover {
+	/* 修正選擇器 */
+	background-color: #b63838; /* 拖曳條懸停時的顏色 (紅色系) */
+}
+
+/* Firefox 瀏覽器捲軸樣式 */
+.header-1_inner {
+	scrollbar-color: #bbb #f5f5f5; /* 拖曳條顏色 軌道顏色 */
+	scrollbar-width: thin; /* 捲軸寬度：自動 | 細 | 無 */
+}
+
+/* Logo 區塊樣式 */
+.header-1_logo {
+	display: flex;
+	flex-direction: column;
+	margin-left: 3rem; /* 左側間距 */
+	padding-bottom: 20px; /* 底部間距 */
+	border-bottom: 1px solid #eee; /* 底部淺灰色線條 */
+	margin-bottom: 30px; /* Logo 與導覽列之間的間距 */
+}
+
+.header-1_logo a {
+	text-decoration: none; /* 移除下劃線 */
+	color: #333; /* 文字顏色 */
+	transition: color 0.3s ease; /* 顏色過渡效果 */
+	display: block; /* 讓整個區域可點擊 */
+	padding: 5px 0; /* 增加點擊區域 */
+	font-weight: bold;
+}
+
+.header-1_logo a:hover {
+	color: #000000;
+}
+
+.header-1_logo span:first-child {
+	font-size: 40px;
+	font-weight: bold;
+	color: #333;
+}
+
+.header-1_logo span:last-child {
+	font-size: 14px;
+	color: #666;
+	margin-top: 5px;
+}
+
+/* 主要導覽連結樣式 */
+.header-1_nav {
+	margin-left: 4rem; /* 左側間距 */
+	font-size: 20px;
+}
+
+.header-1_nav ul {
+	list-style-type: none; /* 移除列表點 */
+	padding: 0;
+	margin: 0;
+}
+
+.header-1_nav li {
+	margin-bottom: 15px; /* 導覽項目之間的間距 */
+}
+
+.header-1_nav a {
+	text-decoration: none; /* 移除下劃線 */
+	color: #333; /* 文字顏色 */
+	transition: color 0.3s ease; /* 顏色過渡效果 */
+	display: block; /* 讓整個區域可點擊 */
+	padding: 5px 0; /* 增加點擊區域 */
+}
+
+.header-1_nav a:hover {
+	color: #007bff; /* 懸停時顏色變化 */
+}
+
+/* 底部按鈕區塊樣式 */
+.header-1_button {
+	margin-top: auto; /* 將按鈕區塊推到底部 */
+	width: calc(100% - 2rem); /* 讓按鈕寬度稍微小於 100% */
+	padding-bottom: 30px; /* 底部間距 */
+}
+
+.header-1_button ul {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+}
+
+.header-1_button li {
+	height: 4rem;
+	margin-bottom: 10px; /* 按鈕之間的間距 */
+}
+
+.header-1_button a {
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	text-transform: uppercase;
+	font-size: 20px;
+	font-weight: 600;
+	color: #ffffff;
+	text-decoration: none;
+	border-radius: 0 100px 100px 0; /* 圓角形狀 */
+	transition: all 0.3s ease; /* 所有屬性過渡效果 */
+	/* 移除 pointer-events: none; 以便可點擊 */
+}
+
+.header-1_button a:hover {
+	opacity: 0.85; /* 懸停時透明度變化 */
+	transform: translateX(5px); /* 輕微向右移動 */
+}
+
+/* 主內容區塊樣式 */
+.body-1 {
+	margin-left: 17%; /* 讓內容區塊靠右，避開 fixed 的 header */
+	width: 83%; /* 佔據剩餘寬度 */
+	position: relative;
+	background-color: #efffa9; /* 與 body 背景色一致 */
+	box-sizing: border-box;
+	min-height: 100vh; /* 確保內容區塊至少與視窗一樣高 */
+}
+
+.body__frame {
+	/* 使用 fixed 定位來固定最外層框架 */
+	width: 80%; 
+	position: fixed;
+	top: 0;
+	right: 0;
+	height: 100vh;
+	background-color: #f8f2ee;
+	box-sizing: border-box;
+	border-radius: 25px; /* 保持圓角 */
+	margin: 20px; /* 添加外邊距 */
+	/* 添加頂部遮罩來保持圓角 */
+	overflow: hidden;
+}
+
+/* 添加頂部遮罩來保持圓角效果 */
+.body__frame::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 25px;
+	background: #f8f2ee;
+	z-index: 10;
+	pointer-events: none;
+	border-radius: 25px 25px 0 0;
+}
+
+.body__content {
+	width: 100%;
+	height: 100%;
+	background-color: #f8f2ee;
+	border-radius: 20px;
+	/* 內容區塊圓角，這與 body__frame 的 overflow: hidden 可能有視覺衝突 */
+	overflow-y: auto; /* 允許內容滾動 */
+	box-sizing: border-box;
+	overflow-x: hidden; /* 隱藏水平滾動條 */
+}
+
+/* WebKit 瀏覽器捲軸樣式 - 參考明照園網站 */
+.body__content::-webkit-scrollbar {
+	width: 8px; /* 更細的滾動條 */
+}
+
+.body__content::-webkit-scrollbar-track {
+	background-color: transparent; /* 透明軌道 */
+	border-radius: 4px;
+}
+
+.body__content::-webkit-scrollbar-thumb {
+	background-color: rgba(0, 0, 0, 0.2); /* 半透明黑色 */
+	border-radius: 4px;
+	border: none; /* 移除邊框 */
+	transition: background-color 0.3s ease; /* 平滑過渡 */
+}
+
+.body__content::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(0, 0, 0, 0.4); /* 懸停時更明顯 */
+}
+
+/* Firefox 瀏覽器捲軸樣式 */
+.body__content {
+	scrollbar-color: rgba(0, 0, 0, 0.2) transparent; /* 半透明滾動條 */
+	scrollbar-width: thin;
+}
+
+.p-20 {
+	padding: 20px;
+	background-color: #ffffff;
+	border-radius: 15px;
+	margin-bottom: 30px; /* 添加間距 */
+}
+
+.scrolling-background-container {
+	width: 100%;
+	height: 860px;
+	overflow: hidden;
+	position: relative;
+	border-radius: 15px;
+	/* 確保 dd.PNG 圖片路徑正確，如果是 Spring Boot Thymeleaf，應使用 @{/images/dd.PNG} */
+	background-image: url("/images/dd.png");
+	background-repeat: repeat;
+	background-size: 100% 100%;
+	animation: scrollDiagonalContent 90s linear infinite;
+}
+
+/* 定義動畫關鍵影格 */
+@keyframes scrollDiagonalContent {
+	0% {
+		background-position: 0 0;
+	}
+	100% {
+		background-position: 400px -300px;
+	}
+}
+
+/* 歡迎用戶樣式 */
+.welcome-user {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	background: linear-gradient(135deg, #96a0ce 0%, #e48484 100%);
+	color: white;
+	border-radius: 0 100px 100px 0;
+	margin-top: 15px;
+	box-shadow: 0 4px 15px rgba(161, 166, 189, 0.3);
+	font-size: 14px;
+	font-weight: 500;
+	transition: all 0.3s ease;
+}
+
+.welcome-user:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.welcome-user i {
+	font-size: 18px;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.welcome-text {
+	color: rgba(255, 255, 255, 0.9);
+	font-weight: 400;
+}
+
+.user-name {
+	color: white;
+	font-weight: 600;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+</style>
+</head>
+
+<body>
+	<header class="header-1">
+		<div th:if="${session.loginAccount}" class="welcome-user">
+			<i class="fas fa-user-circle"></i>
+			<span class="welcome-text">歡迎，</span>
+			<span class="user-name" th:text="${session.loginAccount}">用戶名稱</span>
+		</div>
+		<div class="header-1_inner">
+			<h1 class="header-1_logo">
+				<a th:href="@{/}" style="font-size: 40px">愛心方舟</a> <span
+					style="font-size: 14px"> 啟動愛心方舟，守護每個需要溫暖的生命 </span>
+			</h1>
+			<nav class="header-1_nav">
+				<ul>
+					<li><a th:href="@{#}" style="margin-left: 5px">最新消息</a></li>
+					<li style="margin-top: 15px"><a th:href="@{#}"
+						style="margin-left: 5px">關於我</a></li>
+					<li style="margin-top: 15px"><a th:href="@{#}"
+						style="margin-left: 5px">聯絡我</a></li>
+				</ul>
+			</nav>
+			<nav class="header-1_button">
+				<ul style="list-style-type: none; padding: 0">
+					<li class="-recruit"><a th:href="@{#}"
+						class="c-gradation -accent" style="background-color: #6567a7">
+							募資需求清單 </a></li>
+					<li><a th:href="@{#}" class="c-gradation -accent"
+						style="background-color: rgb(255 0 179 / 81%)">
+							捐贈提交 </a></li>
+					<li><a th:href="@{#}" class="c-gradation -accent"
+						style="background-color: rgb(219, 120, 95)">
+							志工招募 </a></li>
+					<li><a th:href="@{/event/list}" class="c-gradation -accent"
+						style="background-color: rgb(79 147 90)"> 活動瀏覽 </a></li>
+
+
+				</ul>
+				
+			</nav>
+
+			<nav class="header-1_nav" style="margin-top: 2rem">
+				<ul>
+					<li th:if="${session.loginUserId}"><a class="nav-link"
+						th:href="@{/user/profile(id=${session.loginUserId})}">我的資訊</a></li>
+					<li th:if="! ${session.loginUserId}"><a class="nav-link"
+						th:href="@{/register/select_role}">註冊</a></li>
+					<li th:if="! ${session.loginUserId}"><a class="nav-link"
+						th:href="@{/loginSelect}">登入</a></li>
+					<li th:if="${session.loginUserId}"><a class="nav-link"
+						th:href="@{/logout}">登出</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- 內容區域 -->
+	<div class="body-1">
+		<div class="body__frame">
+			<div class="body__content">
+				<main>
+					<div class="p-20">
+						<div th:replace="~{${content}}">
+							<!-- 預設內容 -->
+						</div>
+					</div>
+				</main>
+			</div>
+		</div>
+	</div>
+
+	<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

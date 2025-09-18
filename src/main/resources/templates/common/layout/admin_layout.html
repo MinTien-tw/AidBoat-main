@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org/">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>愛心方舟 - 後台管理</title>
+  <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fc;
+      font-family: Inter, 'Noto Sans', sans-serif;
+    }
+
+    /* 側邊欄樣式 */
+    .admin-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100vh;
+      background: linear-gradient(180deg, #1978e5 0%, #1565c0 100%);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      color: white;
+    }
+
+    .admin-sidebar_inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow-y: auto;
+      box-sizing: border-box;
+
+      /* WebKit 瀏覽器捲軸樣式 */
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+      &::-webkit-scrollbar-track {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(255, 255, 255, 0.5);
+      }
+      /* Firefox 瀏覽器捲軸樣式 */
+      scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+      scrollbar-width: thin;
+    }
+
+    /* Logo 區塊 */
+    .admin-sidebar_logo {
+      text-align: center;
+      padding: 30px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .admin-sidebar_logo h1 {
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+    }
+    .admin-sidebar_logo span {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    /* 導覽選單 */
+    .admin-sidebar_nav {
+      flex: 1;
+      padding: 20px 0;
+    }
+    .admin-sidebar_nav ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .admin-sidebar_nav li {
+      margin: 4px 0;
+    }
+    .admin-sidebar_nav li a {
+      display: flex;
+      align-items: center;
+      padding: 14px 25px;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 15px;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+    }
+    .admin-sidebar_nav li a:hover,
+    .admin-sidebar_nav li a.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-left-color: rgba(255, 255, 255, 0.8);
+    }
+    .admin-sidebar_nav li a i {
+      margin-right: 12px;
+      width: 16px;
+      text-align: center;
+    }
+
+    /* 主要內容區塊 */
+    .admin-main-content-wrapper {
+      margin-left: 280px;
+      width: calc(100% - 280px);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* 頂部導覽列 */
+    .admin-top-navbar {
+      background-color: white;
+      padding: 0 30px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      z-index: 999;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .admin-top-navbar .navbar-brand {
+      font-weight: 600;
+      color: #111418;
+      font-size: 18px;
+    }
+
+    .admin-top-navbar .nav-item {
+      margin-left: 20px;
+    }
+
+    .admin-top-navbar .nav-link {
+      color: #637488;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-top-navbar .nav-link:hover {
+      background-color: #f8f9fc;
+      color: #1978e5;
+    }
+
+    .admin-top-navbar .nav-link i {
+      font-size: 16px;
+    }
+
+    .admin-top-navbar .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-top-navbar .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #1978e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .admin-top-navbar .user-name {
+      color: #111418;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    /* 內容區域 */
+    .admin-content-area {
+      padding: 30px;
+      flex-grow: 1;
+      background-color: #f8f9fc;
+      overflow-y: auto;
+    }
+
+    .admin-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 1px solid #e9ecef;
+    }
+
+    /* 響應式設計 */
+    @media (max-width: 768px) {
+      .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+      }
+      
+      .admin-sidebar.show {
+        transform: translateX(0);
+      }
+      
+      .admin-main-content-wrapper {
+        margin-left: 0;
+        width: 100%;
+      }
+      
+      .admin-top-navbar {
+        padding: 0 20px;
+      }
+    }
+
+    /* Bootstrap 相關調整 */
+    .navbar-toggler-icon {
+      display: none !important;
+    }
+    .navbar-toggler {
+      display: none !important;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div th:fragment="admin_sidebar_fragment">
+    <!-- 側邊欄 -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar_inner">
+        <div class="admin-sidebar_logo">
+          <h1>愛心方舟</h1>
+          <span>管理後台</span>
+        </div>
+
+        <nav class="admin-sidebar_nav">
+          <ul>
+            <li><a th:href="@{/admin/dashboard}"><i class="fas fa-tachometer-alt"></i>儀表板</a></li>
+            <li><a href="#"><i class="fas fa-hand-holding-heart"></i>募資需求管理</a></li>
+            <li><a th:href="@{/admin/items/list}"><i class="fas fa-boxes"></i>物資品項管理</a></li>
+            <li><a href="#"><i class="fas fa-gift"></i>捐贈管理</a></li>
+            <li><a href="#"><i class="fas fa-truck"></i>分發管理</a></li>
+            <li><a href="#"><i class="fas fa-users"></i>志工招募管理</a></li>
+            <li><a th:href="@{/event/add}"><i class="fas fa-calendar-alt"></i>活動發布管理</a></li>
+            <li><a href="#"><i class="fas fa-user-cog"></i>用戶管理</a></li>
+            <li><a href="#"><i class="fas fa-cogs"></i>系統設定</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- 主要內容區域 -->
+    <div class="admin-main-content-wrapper">
+      <!-- 頂部導覽列 -->
+      <nav class="admin-top-navbar">
+        <div class="navbar-brand">
+          <i class="fas fa-bars" style="margin-right: 12px; color: #1978e5;"></i>
+          管理後台
+        </div>
+        
+        <div class="user-info">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <span class="user-name">管理員</span>
+          <div class="nav-item">
+            <a th:href="@{/admin/profile}" class="nav-link">
+              <i class="fas fa-user-cog"></i>
+              個人設定
+            </a>
+          </div>
+          <div class="nav-item">
+            <a th:href="@{/admin/logout}" class="nav-link">
+              <i class="fas fa-sign-out-alt"></i>
+              登出
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 內容區域 -->
+      <div class="admin-content-area">
+        <div th:replace="~{${content}}">
+          <!-- 預設內容 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+  <script>
+    // 響應式側邊欄切換
+    document.addEventListener('DOMContentLoaded', function() {
+      const sidebarToggle = document.querySelector('.fa-bars');
+      const sidebar = document.querySelector('.admin-sidebar');
+      
+      if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', function() {
+          sidebar.classList.toggle('show');
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

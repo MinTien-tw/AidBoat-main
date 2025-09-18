@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>儀表板內容</title>
+</head>
+<body>
+	<div th:fragment="content">	
+	<!-- 頁面內容 -->
+	<div style="padding: 30px; background-color: #f8f9fc; min-height: 100vh;">
+			<div class="admin-card">
+				<h3>歡迎來到後台管理系統！</h3>
+				<p>您可以在這裡管理所有慈善團體的運營數據。</p>
+				<p>
+					目前登入使用者：<span th:text="${session.loginAccount}"></span>
+				</p>
+			</div>
+
+			<div class="admin-card">
+				<h4>最新數據概覽</h4>
+				<div class="row">
+					<div class="col-md-4">
+						<div class="p-3 bg-light rounded mb-3">
+							<h5>總募資項目</h5>
+							<p class="h3">
+								數量:<span >1,234,567</span>
+							</p>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="p-3 bg-light rounded mb-3">
+							<h5>已註冊志工</h5>
+							<p class="h3">
+								<span>499</span> 人
+							</p>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="p-3 bg-light rounded mb-3">
+							<h5>進行中活動</h5>
+							<p class="h3">
+								<span >12</span> 個
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+	</div>
+</div>
+</body>
+</html>

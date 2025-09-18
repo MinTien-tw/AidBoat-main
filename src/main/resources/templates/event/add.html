@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>新增活動</title>
+</head>
+<body>
+<div th:replace="~{layout/admin_layout}"></div>
+	<h1>新增活動</h1>
+
+	<form th:action="@{/event/add}" method="post" enctype="multipart/form-data" th:object="${event}">
+		
+		主辦方: 
+		<input type="text"
+		       th:value="${event.users != null and event.users.usersDetail != null} ? ${event.users.usersDetail.user_fullname} : '未知主辦方'"
+		       readonly="readonly" /><br /> 
+		
+		活動標題：
+		<input type="text" th:field="*{title}" required><br /> 
+		
+		活動地點：
+		<input type="text" th:field="*{location}" required><br /> 
+		
+		活動時間：
+		<input type="datetime-local" th:field="*{eventDate}" required><br />
+		
+		活動說明：
+		<textarea th:field="*{description}" rows="5" cols="40"></textarea><br /> 
+		
+		上傳圖片：
+		<input type="file" name="imageFile" accept="image/*"><br />
+		
+		<input type="submit" value="新增活動">
+	</form>
+</body>
+</html>

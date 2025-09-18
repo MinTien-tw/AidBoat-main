@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>捐贈測試</title>
+</head>
+
+<body>
+	<h1>查詢自主捐贈申請測試</h1>
+	<table>
+		<thead>
+			<tr>
+				<th>donationsItemID</th>
+				<th>other_item</th>
+				<th>quantity</th>
+
+			</tr>
+		</thead>
+		<tbody>
+
+			<tr th:each="donation : ${otherDonationsDetails}">
+				<td th:text="${donation.id}"></td>
+				<td th:text="${donation.otherItem}"></td>
+				<td th:text="${donation.quantity}"></td>
+				<td><a
+					th:href="@{/test/findOtherDonationsDetailsById(id=${donation.id})}"><button>修改</button></a></td>
+				<td><a
+					th:href="@{/test/deleteOtherDonationsById(id=${donation.id})}"><button>刪除</button></a></td>
+		</tbody>
+	</table>
+
+
+
+</body>
+
+</html>

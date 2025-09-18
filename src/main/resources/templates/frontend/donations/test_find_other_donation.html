@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>捐贈測試</title>
+</head>
+
+<body>
+	<h1>查詢自主捐贈申請測試</h1>
+	<form th:action="@{/test/findByUserAndType}" method="get" >
+		<div class="form-group">
+			<label for="donationType">捐贈類別</label>
+			<select id="donationType" name="type" required class="form-control">
+				<option value="1">募資需求</option>
+				<option value="2">自主</option>
+			</select>
+			<br>
+		</div>
+		
+		
+		<button type="submit">送出</button>
+	</form>
+
+</body>
+
+</html>

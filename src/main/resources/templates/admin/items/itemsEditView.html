@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <title>編輯商品</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .edit-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .edit-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .edit-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .edit-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .edit-form {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9ecef;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111418;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f3f4;
+        }
+
+        .section-title i {
+            color: #1978e5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1978e5;
+            box-shadow: 0 0 0 3px rgba(25, 120, 229, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: white;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: #1978e5;
+            box-shadow: 0 0 0 3px rgba(25, 120, 229, 0.1);
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            min-height: 100px;
+            resize: vertical;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #1978e5;
+            box-shadow: 0 0 0 3px rgba(25, 120, 229, 0.1);
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1978e5;
+        }
+
+        .form-checkbox label {
+            font-size: 14px;
+            color: #495057;
+            cursor: pointer;
+        }
+
+        .image-preview {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .image-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: #1978e5;
+            color: white;
+            box-shadow: 0 2px 4px rgba(25, 120, 229, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #1565c0;
+            box-shadow: 0 4px 8px rgba(25, 120, 229, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            box-shadow: 0 2px 4px rgba(108, 117, 125, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.2);
+            border: 1px solid rgba(40, 167, 69, 0.5);
+            color: #28a745;
+        }
+
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.5);
+            color: #dc3545;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+   
+        }
+    </style>
+</head>
+<body>
+    <div th:fragment="content">
+        <!-- 成功/錯誤訊息 -->
+        <div th:if="${success}" th:text="${success}" class="alert alert-success"></div>
+        <div th:if="${error}" th:text="${error}" class="alert alert-danger"></div>
+
+        <div class="edit-container">
+            <!-- 編輯頁面頭部 -->
+            <div class="edit-header">
+                <div class="edit-title">
+                    <i class="fas fa-edit"></i>
+                    編輯物資
+                </div>
+                <div class="edit-subtitle">修改物資資訊</div>
+            </div>
+
+            <!-- 編輯表單 -->
+            <form th:action="@{/admin/items/edit}" method="post" enctype="multipart/form-data" class="edit-form">
+                <!-- 隱藏的 ID 欄位 -->
+                <input type="hidden" name="id" th:value="${item?.getItem_id()}">
+                
+                <!-- 基本資訊 -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        基本資訊
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                        <label class="form-label">物資分類 *</label>
+                        <select name="categoryId" id="categoryFilter" class="form-select" required>
+                            <option value="">請選擇分類</option>
+                            <option th:each="category : ${categories}" 
+                                    th:value="${category.getCategory_id()}" 
+                                    th:text="${category.getCategory_name()}"
+                                    th:selected="${item?.getItemCategories()?.getCategory_id() == category.getCategory_id()}">
+                            </option>
+                        </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">商品名稱 *</label>
+                                                    <input type="text" 
+                               name="itemName" 
+                               class="form-input" 
+                               th:value="${item?.getItem_name()}"
+                               placeholder="請輸入商品名稱"
+                               required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">單位</label>
+                            <input type="text" 
+                                   name="itemCode" 
+                                   class="form-input" 
+                                   th:value="${item?.getItem_unit()}"
+                                   placeholder="請輸入單位，例如：個、件、包">
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <div class="form-group">
+                        <label class="form-label">商品描述</label>
+                        <textarea name="description" 
+                                  class="form-textarea" 
+                                  placeholder="請輸入商品描述"
+                                  th:text="${item?.getItem_description()}"></textarea>
+                    </div>
+                </div>
+
+                
+
+                <!-- 商品圖片 -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-image"></i>
+                        商品圖片
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">上傳新圖片</label>
+                        <input type="file" 
+                               name="imageFile" 
+                               class="form-input" 
+                               accept="image/*">
+                        <small style="color: #6c757d; font-size: 12px;">
+                            支援格式：JPG, PNG, GIF。最大檔案大小：5MB
+                        </small>
+                    </div>
+                    
+                    <!-- 現有圖片預覽 -->
+                    <div class="image-preview" th:if="${item?.getItem_image()}">
+                        <p style="margin-bottom: 10px; color: #495057;">目前圖片：</p>
+                        <img th:src="${item?.getItem_image()}" alt="商品圖片">
+                    </div>
+                </div>
+
+                <!-- 狀態設定 -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-toggle-on"></i>
+                        狀態設定
+                    </h3>
+                    
+                    <div class="form-checkbox">
+                        <input type="checkbox" 
+                               name="isActive" 
+                               id="isActive"
+                               th:checked="${item?.isItem_status() == true}">
+                        <label for="isActive">啟用商品</label>
+                    </div>
+                    
+                   
+                </div>
+
+                <!-- 操作按鈕 -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        儲存變更
+                    </button>
+                    
+                    <a th:href="@{/admin/items/list}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        返回列表
+                    </a>
+                    
+                    <button type="button" 
+                            class="btn btn-danger" 
+                            onclick="confirmDelete()">
+                        <i class="fas fa-trash"></i>
+                        刪除商品
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            // 圖片預覽功能
+            document.querySelector('input[name="imageFile"]').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = document.querySelector('.image-preview');
+                        if (preview.querySelector('img')) {
+                            preview.querySelector('img').src = e.target.result;
+                        } else {
+                            preview.innerHTML = `
+                                <p style="margin-bottom: 10px; color: #495057;">預覽圖片：</p>
+                                <img src="${e.target.result}" alt="預覽圖片">
+                            `;
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // 刪除確認
+            function confirmDelete() {
+                if (confirm('確定要刪除這個商品嗎？此操作無法復原。')) {
+                    const form = document.querySelector('form');
+                    form.action = '/admin/items/delete';
+                    form.submit();
+                }
+            }
+
+            // 自動隱藏訊息
+            setTimeout(function() {
+                const messages = document.querySelectorAll('.alert');
+                messages.forEach(msg => {
+                    msg.style.opacity = '0';
+                    setTimeout(() => msg.remove(), 300);
+                });
+            }, 5000);
+        </script>
+    </div>
+</body>
+</html>

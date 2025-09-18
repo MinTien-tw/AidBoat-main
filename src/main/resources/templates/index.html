@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>首頁</title>
+</head>
+<body>
+	<div th:fragment="content">
+		<div class="scrolling-background-container"></div>
+		<div class="p-20" style="margin-top: 30px">
+			<div style="
+				height: 1000px;
+				background-color: lightblue;
+				padding: 20px;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);">
+				<h2 style="color: #333; margin-bottom: 20px;">歡迎來到愛心方舟</h2>
+				<p style="color: #666; line-height: 1.6;">
+					這是一個很長的內容，用來測試滾動條和邊框。愛心方舟致力於幫助需要幫助的人，
+					透過募資、捐贈和志工服務，讓愛心傳遞到每個角落。
+				</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
