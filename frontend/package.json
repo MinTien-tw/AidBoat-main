@@ -15,7 +15,7 @@
     "@fortawesome/fontawesome-free": "^7.0.0",
     "@googlemaps/js-api-loader": "^1.16.10",
     "@unhead/vue": "^2.0.14",
-    "axios": "^1.11.0",
+    "axios": "^1.13.5",
     "bootstrap": "^5.3.7",
     "google": "^2.1.0",
     "pinia": "^3.0.3",
